@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel estrecho">
+  <h1>{{ 'Editar artículo' if id_articulo is not none else 'Nuevo artículo' }}</h1>
+  {% if errores %}
+  <ul class="error" role="alert">{% for error in errores %}<li>{{ error }}</li>{% endfor %}</ul>
+  {% endif %}
+  <form method="post" class="campos">
+    <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+    <label>Nombre<input name="nombre" value="{{ datos.nombre or '' }}" required maxlength="80"></label>
+    <label>Categoría
+      <select name="categoria_id" required>
+        <option value="">Selecciona una categoría</option>
+        {% for c in categorias %}
+        <option value="{{ c.id }}"{% if datos.categoria_id|string == c.id|string %} selected{% endif %}>{{ c.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Cantidad<input name="cantidad" type="number" value="{{ datos.cantidad if datos.cantidad is defined else '' }}" required min="0" max="9999" step="1"></label>
+    <div class="acciones"><button>Guardar</button><a href="{{ url_for('lista') }}">Cancelar</a></div>
+  </form>
+</section>
+{% endblock %}

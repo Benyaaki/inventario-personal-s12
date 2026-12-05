@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel estrecho">
+  <h1>Eliminar artículo</h1>
+  <p>¿Quieres eliminar «{{ articulo.nombre }}» del inventario?</p>
+  <form method="post" class="acciones">
+    <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+    <button class="peligro">Confirmar eliminación</button>
+    <a href="{{ url_for('lista') }}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

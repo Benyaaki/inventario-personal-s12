@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demostración del inventario personal de Bases de Datos Relacionales.">
+  <title>Inventario personal</title>
+  <link rel="stylesheet" href="./estilos.css?v=2">
+  <script src="./inventario.js?v=2" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="./">Inventario personal</a>
+      <div class="acciones navegacion">
+        <a class="codigo" href="https://github.com/Benyaaki/inventario-personal-s12">Código y guía de instalación</a>
+        <button id="cerrar-sesion" class="secundario" type="button" hidden>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section id="acceso" class="panel acceso" aria-labelledby="titulo-acceso">
+      <h1 id="titulo-acceso">Inventario personal</h1>
+      <p class="nota">Elige una cuenta de prueba. Los datos de la demo se guardan en este navegador.</p>
+      <form id="formulario-acceso" class="campos">
+        <label>Cuenta de prueba
+          <select id="cuenta" name="cuenta" required>
+            <option value="a">Cuenta A</option>
+            <option value="b">Cuenta B</option>
+          </select>
+        </label>
+        <div><button type="submit">Iniciar sesión</button></div>
+      </form>
+    </section>
+    <section id="inventario" class="panel" aria-labelledby="titulo" hidden>
+      <div class="cabecera">
+        <h1 id="titulo" tabindex="-1">Mis artículos</h1>
+        <button id="nuevo" type="button">Nuevo artículo</button>
+      </div>
+      <p id="cuenta-activa" class="nota"></p>
+      <div class="tabla" id="tabla">
+        <table>
+          <thead>
+            <tr><th scope="col">Artículo</th><th scope="col">Categoría</th><th scope="col">Cantidad</th><th scope="col">Acciones</th></tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <p class="nota" id="vacio" hidden>Todavía no tienes artículos registrados.</p>
+      <p id="estado" class="estado" role="status" hidden></p>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="titulo-editor">
+    <h2 id="titulo-editor">Nuevo artículo</h2>
+    <form id="formulario" class="campos">
+      <label>Nombre
+        <input id="nombre" name="nombre" required maxlength="80" autofocus>
+      </label>
+      <label>Categoría
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecciona una categoría</option>
+          <option>Papelería</option>
+          <option>Tecnología</option>
+          <option>Otros</option>
+        </select>
+      </label>
+      <label>Cantidad
+        <input id="cantidad" name="cantidad" type="number" min="0" max="9999" step="1" required>
+      </label>
+      <div class="acciones">
+        <button type="submit">Guardar</button>
+        <button type="button" class="secundario" id="cancelar-editor">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirmacion" aria-labelledby="titulo-eliminar">
+    <h2 id="titulo-eliminar">Eliminar artículo</h2>
+    <p id="mensaje-eliminar"></p>
+    <form id="formulario-eliminar" class="acciones">
+      <button type="button" class="secundario" id="cancelar-eliminar" autofocus>Cancelar</button>
+      <button type="submit" class="peligro">Confirmar eliminación</button>
+    </form>
+  </dialog>
+</body>
+</html>

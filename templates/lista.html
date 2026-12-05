@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="acciones cabecera">
+    <h1>Mis artículos</h1>
+    <a class="boton" href="{{ url_for('editar') }}">Nuevo artículo</a>
+  </div>
+  {% if articulos %}
+  <div class="tabla">
+    <table>
+      <thead><tr><th scope="col">Artículo</th><th scope="col">Categoría</th><th scope="col">Cantidad</th><th scope="col">Acciones</th></tr></thead>
+      <tbody>
+      {% for a in articulos %}
+        <tr>
+          <td>{{ a.nombre }}</td><td>{{ a.categoria }}</td><td>{{ a.cantidad }}</td>
+          <td class="enlaces">
+            <a href="{{ url_for('editar', id_articulo=a.id) }}">Editar</a>
+            <a href="{{ url_for('eliminar', id_articulo=a.id) }}">Eliminar</a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="nota">Todavía no tienes artículos registrados.</p>
+  {% endif %}
+</section>
+{% endblock %}
